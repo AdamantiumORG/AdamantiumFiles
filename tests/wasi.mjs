@@ -37,10 +37,10 @@ try {
   run(['append', '/workspace/a/new', 'created']);
   assert.equal(run(['read', '/workspace/a/new']), 'created');
   run(['remove', '/workspace/a/new']);
-  run(['write', '/workspace/a/hello ą.txt', 'Hello 世界']);
-  run(['append', '/workspace/a/hello ą.txt', '\nnext']);
-  assert.equal(run(['read', '/workspace/a/hello ą.txt']), 'Hello 世界\nnext');
-  run(['copy', '/workspace/a/hello ą.txt', '/workspace/copy']);
+  run(['write', '/workspace/a/hello λ.txt', 'Hello 世界']);
+  run(['append', '/workspace/a/hello λ.txt', '\nnext']);
+  assert.equal(run(['read', '/workspace/a/hello λ.txt']), 'Hello 世界\nnext');
+  run(['copy', '/workspace/a/hello λ.txt', '/workspace/copy']);
   run(['rename', '/workspace/copy', '/workspace/moved']);
   assert.equal(run(['exists', '/workspace/copy']).trim(), 'false');
   assert.equal(readFileSync(join(root, 'moved'), 'utf8'), 'Hello 世界\nnext');
@@ -52,7 +52,7 @@ try {
     assert.equal(result.status, 1);
     assert.match(result.stderr, /Function not implemented/);
   } else {
-    assert.equal(run(['list', '/workspace/a']), 'hello ą.txt\nnested\npreserved\n');
+    assert.equal(run(['list', '/workspace/a']), 'hello λ.txt\nnested\npreserved\n');
   }
   run(['rmdir', '/workspace/a'], 1);
   run(['remove', '/workspace/a'], 1);
@@ -67,7 +67,7 @@ try {
   run(['read'], 2);
   run(['rmdir', '/workspace/a/nested']);
   run(['remove', '/workspace/a/preserved']);
-  run(['remove', '/workspace/a/hello ą.txt']);
+  run(['remove', '/workspace/a/hello λ.txt']);
   run(['rmdir', '/workspace/a']);
   writeFileSync(join(root, 'binary'), Buffer.from([0, 255, 128, 10]));
   run(['copy', '/workspace/binary', '/workspace/binary-copy']);

@@ -35,11 +35,11 @@ impl Drop for Workspace {
 #[test]
 fn text_creation_overwrite_append_and_empty_contents() {
     let root = Workspace::new();
-    let path = root.0.join("hello world-ą.txt");
+    let path = root.0.join("hello world-λ.txt");
     assert!(!files::exists(&path).unwrap());
-    files::append(&path, "Hello ą").unwrap();
+    files::append(&path, "Hello λ").unwrap();
     files::append(&path, "\n世界").unwrap();
-    assert_eq!(files::read_text(&path).unwrap(), "Hello ą\n世界");
+    assert_eq!(files::read_text(&path).unwrap(), "Hello λ\n世界");
     files::write(&path, "short").unwrap();
     assert_eq!(files::read(&path).unwrap(), b"short");
     files::write(&path, "").unwrap();
