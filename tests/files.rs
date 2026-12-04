@@ -6,6 +6,34 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 struct Workspace(PathBuf);
 
+#[test]
+fn cli_streams_binary_files_and_reports_missing_files() {
+    let root = Workspace::new();
+    let path = root.0.join("binary");
+    let bytes: Vec<u8> = (0..256)
+        .cycle()
+        .take(128 * 1024)
+        .map(|value| value as u8)
+        .collect();
+    files::write(&path, &bytes).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_adamantium-files"))
+        .arg("read")
+        .arg(&path)
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    assert_eq!(output.stdout, bytes);
+    files::remove_file(&path).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_adamantium-files"))
+        .arg("read")
+        .arg(&path)
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert!(output.stdout.is_empty());
+    assert!(!output.stderr.is_empty());
+}
+
 impl Workspace {
     fn new() -> Self {
         static NEXT: AtomicU64 = AtomicU64::new(0);

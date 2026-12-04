@@ -56,7 +56,10 @@ fn run(args: &[OsString]) -> Result<(), (u8, String)> {
                 };
                 drop(files::open(path, mode)?);
             }
-            "read" => io::stdout().write_all(&files::read(path)?)?,
+            "read" => {
+                let mut file = files::open(path, files::OpenMode::Read)?;
+                io::copy(&mut file, &mut io::stdout().lock())?;
+            }
             "create" => files::create_file(path)?,
             "write" | "append" => {
                 let text = args[2].to_str().ok_or_else(|| {
